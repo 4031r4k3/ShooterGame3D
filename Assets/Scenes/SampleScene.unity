@@ -132,7 +132,7 @@ GameObject:
   - component: {fileID: 323812346}
   - component: {fileID: 323812345}
   m_Layer: 0
-  m_Name: Plane
+  m_Name: ground
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -509,7 +509,7 @@ GameObject:
   - component: {fileID: 518712316}
   - component: {fileID: 518712315}
   m_Layer: 0
-  m_Name: Cube
+  m_Name: player
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -602,7 +602,7 @@ Transform:
   m_GameObject: {fileID: 518712314}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1, z: -10.027}
+  m_LocalPosition: {x: 0, y: 0.502, z: -10.027}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -621,7 +621,7 @@ GameObject:
   - component: {fileID: 570157706}
   - component: {fileID: 570157705}
   m_Layer: 0
-  m_Name: Capsule
+  m_Name: enemy
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -824,5 +824,5 @@ SceneRoots:
   - {fileID: 832575519}
   - {fileID: 323812348}
   - {fileID: 570157708}
-  - {fileID: 1639826289}
   - {fileID: 518712318}
+  - {fileID: 1639826289}

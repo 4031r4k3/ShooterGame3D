@@ -8,4 +8,8 @@ public class Projectile : MonoBehaviour
     [SerializeField] private int _weaponDamage = 10;
 
     // методы
+    void TryToDoDamage()
+    {
+
+    }    
 }
