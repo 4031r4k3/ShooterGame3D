@@ -1,6 +1,5 @@
-using System.Runtime.CompilerServices;
+using System;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class Health : MonoBehaviour
 {
@@ -16,12 +15,5 @@ public class Health : MonoBehaviour
         int healthAfterGettingDamage = _health - damage;
         _health = Mathf.Max(healthAfterGettingDamage, minHealth);
         Debug.Log("Урон получен, сейчас хп: " + _health);
-    }
-    void Update()
-    {
-        if (Mouse.current.leftButton.wasPressedThisFrame)
-        {
-            TakeDamage(10);
-        }
     }
 }

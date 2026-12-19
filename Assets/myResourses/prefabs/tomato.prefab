@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 4379207949202820319}
   - component: {fileID: -4526527905342527948}
   - component: {fileID: 9062035847632311878}
+  - component: {fileID: -1014429373498083653}
   m_Layer: 0
   m_Name: tomato
   m_TagString: Untagged
@@ -156,3 +157,18 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &-1014429373498083653
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6618627624974503699}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 397406ecaba251b4e84ac4f263312cc0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Projectile
+  _player: {fileID: 0}
+  _weapon: {fileID: 0}
+  _weaponDamage: 10
