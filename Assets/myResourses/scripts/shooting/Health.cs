@@ -4,9 +4,8 @@ using UnityEngine;
 public class Health : MonoBehaviour
 {
     // поля
-    private int minHealth = 0;
-    private int maxHealth = 100;
-    private int _health = 100;
+    [SerializeField] private int minHealth = 0;
+    [SerializeField] private int _health = 100;
 
 
     //методы
