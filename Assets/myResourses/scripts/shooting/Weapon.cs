@@ -1,81 +1,56 @@
-using NUnit.Framework;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.InputSystem;
-//using UnityEngine.Rendering;
-using UnityEngine.Pool;
 
 public class Weapon : MonoBehaviour
 {
-    [SerializeField] private GameObject _projectile;
-    [SerializeField] private GameObject _spawnPoint;
-    [SerializeField] private float _projectileSpeed = 50f;
-    [SerializeField] private int _poolSize = 10;
-    private int _defaultCapacity = 15;
-    private ObjectPool<Projectile> _pool;
+    [SerializeReference] private MonoBehaviour _inputSourse;
+    private IInput _input;
+    [SerializeField] private BulletsPool _pool;
+    [SerializeField] private Transform _shootpoint;
+
+    [Space(10)]
+    [Header("Shoot Settings")]
+    [SerializeField] private float _frequency;
+    [SerializeField] private int _maxAmmoCount;
+    [SerializeField] private float _reloadDelay;
+
+    private int _ammo;
+    private bool _isReloading;
+    private float _lastShootTime;
 
     private void Awake()
     {
-        _pool = new ObjectPool<Projectile>(CreateProjectile,
-            _projectile => _projectile.gameObject.SetActive(true),
-            _projectile => _projectile.gameObject.SetActive(false),
-            bullet => Destroy(bullet.gameObject),
-            true,
-            _defaultCapacity,
-            _poolSize
-            );
-        
+        StartCoroutine(_Reload(0));
     }
-    public void Update()
+
+    private void Update()
     {
-        if (Mouse.current.leftButton.wasPressedThisFrame)
+        if (CanShoot())
         {
-            Spawn();
+            Shoot();
         }
     }
 
-    private GameObject GetProjectile()
+    private bool CanShoot() => _input.IsShooting && !_isReloading && Time.time - _lastShootTime > 60 / _frequency;
+   
+    private void Shoot()
     {
-        foreach (GameObject obj in _pool)
+        _pool.GetBullet().Activate(_shootpoint);
+        _lastShootTime = Time.time;
+        _ammo--;
+
+        if (_ammo == 0 )
         {
-            if (!obj.activeSelf)
-                return obj;
+            StartCoroutine(_Reload(_reloadDelay));
         }
-        return CreateProjectile();
     }
 
-    public void Spawn()
+    private IEnumerator _Reload(float delay)
     {
-        GameObject projectile = GetProjectile();
-        Vector3 aim = Camera.main.transform.forward;
-        projectile.transform.position = _spawnPoint.transform.position;
-        projectile.transform.rotation = Quaternion.LookRotation(aim);
-        projectile.SetActive(true);
-        if (projectile.TryGetComponent<Rigidbody>(out Rigidbody rb))
-        {
-            rb.linearVelocity = Vector3.zero;
-            rb.angularVelocity = Vector3.zero;
-            rb.AddForce(aim * _projectileSpeed, ForceMode.VelocityChange);
-        }
-
+        _isReloading = true;
+        yield return new WaitForSeconds(delay);
+        _ammo = _maxAmmoCount;
+        _isReloading = false;
     }
-
-    private Projectile CreateProjectile()
-    {
-        GameObject obj = Instantiate(_projectile, _spawnPoint.transform.position, _spawnPoint.transform.rotation);
-        obj.Release(true);
-        return Projectile;
-    }
-
-
-
-    //[SerializeField] private Bullet _bulletPrefab;
-    //[SerializeField] private int _defaultCapacity = 20;
-    //[SerializeField] private int _maxSize = 100;
-
-    //private ObjectPool<Bullet> _pool;
-
-
-    //}
-
 }
