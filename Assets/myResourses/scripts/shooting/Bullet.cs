@@ -12,12 +12,12 @@ public class Bullet : MonoBehaviour
     {
         transform.SetPositionAndRotation(point.position, point.rotation);
         gameObject.SetActive(true);
-        _rigidbody.angularVelocity = -transform.forward * _speed;
+        _rigidbody.linearVelocity = -transform.forward * _speed;
     }
 
     private void Deactivate()
     {
-        _rigidbody.angularVelocity = Vector3.zero;
+        _rigidbody.linearVelocity = Vector3.zero;
         gameObject.SetActive(false);
         Deactivated?.Invoke(this);
     }

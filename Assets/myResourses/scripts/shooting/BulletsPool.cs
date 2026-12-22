@@ -33,7 +33,7 @@ public class BulletsPool : MonoBehaviour
     private void Initialize()
     {
         _pool = new Queue<Bullet>();
-        for (int i = 0; 1 < _poolSize; i++)
+        for (int i = 0; i < _poolSize; i++)
         {
             _pool.Enqueue(SpawnBullet());
         }

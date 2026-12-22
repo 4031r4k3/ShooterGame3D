@@ -4,8 +4,7 @@ using UnityEngine;
 
 public class Weapon : MonoBehaviour
 {
-    [SerializeReference] private MonoBehaviour _inputSourse;
-    private IInput _input;
+    [SerializeReference] private IInput _input = new DecstopInput();
     [SerializeField] private BulletsPool _pool;
     [SerializeField] private Transform _shootpoint;
 
@@ -21,7 +20,7 @@ public class Weapon : MonoBehaviour
 
     private void Awake()
     {
-        StartCoroutine(_Reload(0));
+
     }
 
     private void Update()
@@ -33,14 +32,14 @@ public class Weapon : MonoBehaviour
     }
 
     private bool CanShoot() => _input.IsShooting && !_isReloading && Time.time - _lastShootTime > 60 / _frequency;
-   
+
     private void Shoot()
     {
         _pool.GetBullet().Activate(_shootpoint);
         _lastShootTime = Time.time;
         _ammo--;
 
-        if (_ammo == 0 )
+        if (_ammo == 0)
         {
             StartCoroutine(_Reload(_reloadDelay));
         }
